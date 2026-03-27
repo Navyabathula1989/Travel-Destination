@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Travel Explorer</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f9fcff;
+}
+
+#welcome {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #e3f2fd, #ffffff);
+}
+
+#welcome input, #welcome button {
+    padding: 12px;
+    border-radius: 20px;
+    margin: 10px;
+    border: none;
+}
+
+#welcome button {
+    background: #90caf9;
+    color: white;
+}
+
+#app { display: none; }
+
+header {
+    background: #bbdefb;
+    padding: 15px;
+}
+
+.hero {
+    text-align: center;
+    padding: 30px;
+}
+
+.search-box {
+    text-align: center;
+    margin: 15px;
+}
+
+.search-box input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+.filters {
+    text-align: center;
+}
+
+.filters button {
+    margin: 5px;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    background: #90caf9;
+    cursor: pointer;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 260px;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.slider {
+    position: relative;
+}
+
+.slider img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.prev { left: 5px; }
+.next { right: 5px; }
+
+#details {
+    display: none;
+    padding: 20px;
+}
+
+.detail-box {
+    background: #e3f2fd;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #bbdefb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Welcome -->
+<div id="welcome">
+    <h1>🌸 Travel Explorer</h1>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="startApp()">Start</button>
+</div>
+
+<div id="app">
+
+<header>
+    <h2>🌍 Travel Explorer</h2>
+</header>
+
+<section class="hero">
+    <h2 id="welcomeUser"></h2>
+</section>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterPlaces()">
+</div>
+
+<div class="filters">
+    <button onclick="setCategory('all')">All</button>
+    <button onclick="setCategory('beach')">Beach</button>
+    <button onclick="setCategory('city')">City</button>
+    <button onclick="setCategory('hill')">Hill</button>
+</div>
+
+<div class="cards">
+
+<!-- Goa -->
+<div class="card" data-category="beach" onclick="showDetails('Goa')">
+    <div class="slider">
+        <button class="prev" onclick="changeSlide(event,'goa',-1)">❮</button>
+        <img src="https://plus.unsplash.com/premium_photo-1697729701846-e34563b06d47?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Z29hfGVufDB8fDB8fHww" id="goa">
+        <button class="next" onclick="changeSlide(event,'goa',1)">❯</button>
+    </div>
+    <h3>Goa</h3>
+</div>
+
+<!-- Paris -->
+<div class="card" data-category="city" onclick="showDetails('Paris')">
+    <div class="slider">
+        <button class="prev" onclick="changeSlide(event,'paris',-1)">❮</button>
+        <img src="https://img.freepik.com/free-photo/beautiful-wide-shot-eiffel-tower-paris-surrounded-by-water-with-ships-colorful-sky_181624-5118.jpg?semt=ais_incoming&w=740&q=80" id="paris">
+        <button class="next" onclick="changeSlide(event,'paris',1)">❯</button>
+    </div>
+    <h3>Paris</h3>
+</div>
+
+<!-- Manali -->
+<div class="card" data-category="hill" onclick="showDetails('Manali')">
+    <div class="slider">
+        <button class="prev" onclick="changeSlide(event,'manali',-1)">❮</button>
+        <img src="https://ascentdescentadventures.com/wp-content/uploads/2023/12/Hanuman-Tibba-Peak-in-manali-jpg.webp" id="manali">
+        <button class="next" onclick="changeSlide(event,'manali',1)">❯</button>
+    </div>
+    <h3>Manali</h3>
+</div>
+
+<!-- Maldives -->
+<div class="card" data-category="beach" onclick="showDetails('Maldives')">
+    <div class="slider">
+        <button class="prev" onclick="changeSlide(event,'maldives',-1)">❮</button>
+        <img src="https://www.sunsiyam.com/media/qnfnzgmq/ssiv_general_04.jpg?width=782&height=521&mode=max" id="maldives">
+        <button class="next" onclick="changeSlide(event,'maldives',1)">❯</button>
+    </div>
+    <h3>Maldives</h3>
+</div>
+
+</div>
+
+<!-- Details -->
+<div id="details">
+    <div class="detail-box">
+        <h2 id="placeName"></h2>
+        <p><b>Nearby Places:</b> <span id="nearby"></span></p>
+        <p><b>Features:</b> <span id="features"></span></p>
+        <button onclick="back()">⬅ Back</button>
+    </div>
+</div>
+
+<footer>
+    <p>© Travel Explorer</p>
+</footer>
+
+</div>
+
+<script>
+let currentCategory = "all";
+
+let images = {
+    goa: ["https://www.agoda.com/wp-content/uploads/2024/07/Goa-India.jpg","https://s7ap1.scene7.com/is/image/incredibleindia/vagator-beach-goa-city-1-hero?qlt=82&ts=1742158909874","https://staticpagesassets.s3.ap-south-1.amazonaws.com/https://www.journeyrouters.com/goa-nightlife-for-singles/image_1767789769.jpg"],
+    paris: ["https://withlocals-com-res.cloudinary.com/image/upload/w_286,h_286,c_fill,g_faces,q_auto,dpr_3.0,f_auto/0c15d4e6cfaae65d6c9cc1fafe75e88c","https://www.meganstarr.com/wp-content/uploads/2023/04/Exploring-the-best-things-to-do-in-Paris-at-night_114479500.jpg","https://cdn.sortiraparis.com/images/80/83517/619436-visuel-paris-louvre-nuit.jpg"],
+    manali: ["https://manalitourism.co.in/images/places-to-visit/headers/one-day-manali-top-places-to-visit-header-manali-tourism.jpg.jpg","https://s7ap1.scene7.com/is/image/incredibleindia/solang-nullah-manali-himachal-pradesh-1-attr-hero?qlt=82&ts=1726730690372","https://images.travelandleisureasia.com/wp-content/uploads/sites/2/2025/03/04155819/Manali-tourist-places-FI.jpg?tr=w-1200,q-60"],
+    maldives: ["https://www.redsavannah.com/-/media/countries/maldives/accommodation/hideaway-resort/hideaway-resort-maldives-beach-swing.jpg?h=800&w=750&udi=1&cropregion=659,0,1782,1199&hash=2F0B42DD7A9A3EF5E1784F9D3AF58DF8","https://digital.ihg.com/is/image/ihg/intercontinental-raa-atoll-10344480213-2x1","https://res.cloudinary.com/lastminute-contenthub/s--EJLOoCkA--/c_limit,w_1920/f_auto/q_auto:eco/v1/DAM/Photos/Destinations/Asia/Maldives/maldives-dhigurah-island-beach_1335774776"]
+};
+
+let index = { goa:0, paris:0, manali:0, maldives:0 };
+
+function startApp() {
+    let name = document.getElementById("username").value;
+    if(name==="") return alert("Enter name!");
+
+    document.getElementById("welcome").style.display="none";
+    document.getElementById("app").style.display="block";
+    document.getElementById("welcomeUser").innerText="Hello "+name+" 🌸";
+}
+
+function setCategory(cat){
+    currentCategory=cat;
+    filterPlaces();
+}
+
+function filterPlaces(){
+    let input=document.getElementById("searchInput").value.toLowerCase();
+    let cards=document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        let title=card.querySelector("h3").innerText.toLowerCase();
+        let category=card.getAttribute("data-category");
+
+        card.style.display=(title.includes(input) &&
+        (currentCategory==="all"||category===currentCategory))
+        ?"block":"none";
+    });
+}
+
+function changeSlide(e,place,dir){
+    e.stopPropagation();
+
+    index[place]+=dir;
+
+    if(index[place]<0) index[place]=images[place].length-1;
+    if(index[place]>=images[place].length) index[place]=0;
+
+    document.getElementById(place).src=images[place][index[place]];
+}
+
+function showDetails(place){
+    let data={
+        Goa:["Baga Beach, Anjuna Beach","Beaches, Nightlife"],
+        Paris:["Eiffel Tower, Louvre","Romantic, Cafes"],
+        Manali:["Solang Valley, Rohtang Pass","Snow, Adventure"],
+        Maldives:["Male City, Maafushi Island","Luxury Resorts, Clear Water"]
+    };
+
+    document.getElementById("placeName").innerText=place;
+    document.getElementById("nearby").innerText=data[place][0];
+    document.getElementById("features").innerText=data[place][1];
+
+    document.querySelector(".cards").style.display="none";
+    document.getElementById("details").style.display="block";
+}
+
+function back(){
+    document.getElementById("details").style.display="none";
+    document.querySelector(".cards").style.display="flex";
+}
+</script>
+
+</body>
+</html>
